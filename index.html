@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive Davisson-Germer electron diffraction simulation for IB Physics HL Internal Assessment. Explore wave-particle duality and verify de Broglie's hypothesis.">
+    <title>Davisson-Germer Experiment | Electron Diffraction Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>
+            Davisson-Germer Experiment
+            <span class="header-subtitle">Electron Diffraction Simulation</span>
+        </h1>
+        <div class="header-info">IB Physics HL Internal Assessment</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Control Panel (Left) -->
+        <aside class="control-panel">
+            <!-- Voltage Control -->
+            <section class="panel-section">
+                <h3>Accelerating Voltage</h3>
+                <div class="slider-control">
+                    <div class="slider-label">
+                        <span>V</span>
+                        <span id="voltageDisplay" class="slider-value">54 V</span>
+                    </div>
+                    <input type="range" id="voltageSlider" min="10" max="150" value="54" step="1">
+                </div>
+            </section>
+
+            <!-- Noise Control -->
+            <section class="panel-section">
+                <h3>Noise Sensitivity</h3>
+                <div class="slider-control">
+                    <div class="slider-label">
+                        <span>Random Fluctuation</span>
+                        <span id="noiseDisplay" class="slider-value">10%</span>
+                    </div>
+                    <input type="range" id="noiseSlider" min="0" max="1" value="0.1" step="0.01">
+                </div>
+                <p class="formula-hint">Adds Gaussian noise for Type A uncertainty analysis</p>
+            </section>
+
+            <!-- Current Readings -->
+            <section class="panel-section">
+                <h3>Current Readings</h3>
+                <div class="reading-display">
+                    <div class="reading-item">
+                        <label>Angle (φ)</label>
+                        <div id="angleDisplay" class="value">50.0°</div>
+                    </div>
+                    <div class="reading-item">
+                        <label>Intensity</label>
+                        <div id="intensityDisplay" class="value">0.000</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="panel-section">
+                <h3>Data Collection</h3>
+                <div class="button-group">
+                    <button id="recordBtn" class="btn btn-primary">
+                        📊 Record Current Reading
+                    </button>
+                    <button id="exportBtn" class="btn btn-export">
+                        💾 Export Data to CSV
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        🗑️ Clear All Data
+                    </button>
+                </div>
+            </section>
+
+            <!-- Physics Hint -->
+            <section class="panel-section">
+                <h3>Investigation Hint</h3>
+                <p class="formula-hint">
+                    Find the peak intensity angle at different voltages.
+                    The lattice spacing is <code>d = 0.092 nm</code>.
+                    Deduce the electron wavelength from your data!
+                </p>
+            </section>
+        </aside>
+
+        <!-- Simulation Canvas (Center) -->
+        <section class="simulation-container">
+            <div class="simulation-header">
+                <h2>Experiment Apparatus</h2>
+                <span class="simulation-hint">💡 Drag the detector along the arc</span>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="simulationCanvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Data Panel (Right) -->
+        <aside class="data-panel">
+            <!-- Real-time Graph -->
+            <div class="graph-container">
+                <canvas id="graphCanvas"></canvas>
+            </div>
+
+            <!-- Data Table -->
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>V (V)</th>
+                            <th>φ (°)</th>
+                            <th>I (a.u.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody">
+                        <!-- Data rows inserted dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Export Info -->
+            <p class="formula-hint">
+                Recorded data includes timestamp for uncertainty analysis.
+                Export to CSV for further processing.
+            </p>
+        </aside>
+    </main>
+
+    <!-- Scripts -->
+    <script src="physics.js"></script>
+    <script src="graph.js"></script>
+    <script src="simulation.js"></script>
+</body>
+
+</html>
